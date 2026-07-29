@@ -16,7 +16,6 @@ namespace NewControllerProgrammer
         private int currentLineIndex;
         string portName;
         Array portsList;
-        int L = 0;
         int baudRate;
         int dataBits;
         int PauseTime;
@@ -199,6 +198,7 @@ namespace NewControllerProgrammer
         }
         static string RemoveNonAsciiCharacters(string input)
         {
+            int L = 0; // local, not the class field — reset every call
             // Using regular expression to match numeric,white space or enter characters
             string pattern = @"[^\s\r\x23\x2A\x30-\x39]";
             MatchCollection matches = Regex.Matches(input, pattern);
